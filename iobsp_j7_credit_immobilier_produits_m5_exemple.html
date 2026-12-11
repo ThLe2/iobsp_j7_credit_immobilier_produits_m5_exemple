@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — situer, financer, et savoir s'arrêter</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.enc.ex{background:#F1F8F3;border-left-color:#2F7A4F}.enc.ex .t{color:#2F7A4F}
+.enc p,.situ p{margin:6px 0}.situ .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--vert);margin-bottom:6px}
+p.src,.src{font-size:13px;color:var(--gris-moyen)}
+h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;color:var(--prune-fonce);margin:26px 0 8px}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP Niveau 2 · Journée 7 <span>/</span> Crédit immobilier (2/3) — Module 5</div><h1>Exemple commenté — situer, financer, et savoir s'arrêter</h1><p class="sous">Trois investisseurs, et la question à laquelle vous ne devez pas répondre</p>
+</div></header>
+<div class="wrap">
+<p>Ce module a une particularité : il vous apprend autant <b>ce que vous devez faire</b> que <b>ce que vous ne devez pas faire</b>. Les trois dossiers ci- dessous illustrent les deux.</p>
+<h2>Dossier 1 — M. Ferreira : le client qui arrive avec un mot</h2>
+<div class="situ"><span class="t">LA SITUATION</span><p><b>M. Ferreira</b>, cadre, tranche marginale élevée, vous appelle : « <i>je veux faire du Pinel, j'ai entendu que c'était intéressant</i> ».</p></div>
+<h3>Première chose à lui dire</h3>
+<p><b>Le Pinel a pris fin le 31 décembre 2024.</b> Aucune acquisition nouvelle n'est possible sous ce régime. Nuance importante à ajouter, car elle explique pourquoi il en entend encore parler : <b>les engagements en cours se poursuivent jusqu'à leur terme</b> — six, neuf ou douze ans selon la durée retenue. Des milliers d'investisseurs sont donc toujours « sous Pinel ». Ce qui n'est plus possible, c'est d'en constituer un nouveau.</p>
+<div class="enc ci"><span class="t">CE QUE VOUS POUVEZ LUI PRÉSENTER À LA PLACE</span><p>Un dispositif lui a succédé : le <b>statut du bailleur privé</b>, dit <b>dispositif Jeanbrun</b>, instauré par la <b>loi de finances pour 2026</b> et <b>en vigueur depuis le 21 février 2026</b>. Il s'applique aux acquisitions réalisées <b>jusqu'au 31 décembre 2028</b>.</p></div>
+<h3>Mais le mécanisme n'est pas le même — et c'est essentiel</h3>
+<table><thead><tr><th></th><th><b>Le Pinel</b></th><th><b>Le nouveau dispositif</b></th></tr></thead><tbody>
+<tr><td><b>Mécanisme</b></td><td><b>Réduction d'impôt</b> : un pourcentage du prix vient diminuer l'impôt dû</td><td><b>Amortissement</b> : déduction annuelle d'une fraction de la valeur du bien des revenus fonciers</td></tr>
+<tr><td><b>Ce qui diminue</b></td><td>L'<b>impôt</b>, directement</td><td>La <b>BASE</b> sur laquelle il se calcule</td></tr>
+<tr><td><b>Montant de l'avantage</b></td><td>Connu <b>à l'avance</b></td><td>Dépend de la <b>tranche marginale d'imposition</b></td></tr>
+</tbody></table>
+<div class="enc"><span class="t">CE QUE CELA SIGNIFIE POUR M. FERREIRA</span><p>Sa tranche marginale est élevée : <b>le mécanisme d'amortissement lui est a priori plus favorable</b> qu'à un investisseur faiblement imposé. <b>« A priori » est le mot important</b> — et la suite vous dira pourquoi.</p></div>
+<h3>Dossier 2 — Mme Bréval : comprendre pour financer</h3>
+<div class="situ"><span class="t">LA SITUATION</span><p><b>Mme Bréval</b> a repéré un <b>appartement ancien dans un immeuble de centre-ville</b>, à <b>145 000 €</b>, qu'elle souhaite rénover lourdement pour le louer nu sous le nouveau dispositif. Elle vous demande de financer l'opération.</p></div>
+<h3>Ce que le dispositif impose — et qui change votre montage</h3>
+<table><thead><tr><th><b>Contrainte du dispositif</b></th><th><b>Effet sur le financement</b></th></tr></thead><tbody>
+<tr><td><b>Travaux d'au moins 30 % du prix d'acquisition</b></td><td>Soit <b>au moins 43 500 €</b> de travaux ici. <b>Le besoin de financement n'est pas 145 000 € mais près de 190 000 €</b>, hors frais</td></tr>
+<tr><td><b>Engagement de location d' au moins 9 ans</b></td><td>Une revente avant ce terme fait <b>perdre l'avantage</b>. La durée du prêt et les conditions de remboursement anticipé doivent en tenir compte</td></tr>
+</tbody></table>
+<div class="situ"><p><b>Logement collectif, loué NU, en résidence principale</b></p></div>
+<div class="situ"><p>Écarte le meublé et la location saisonnière : <b>le projet doit être vérifié avant montage</b></p></div>
+<p><b>Plafonds de loyers et de ressources des locataires</b> Le <b>revenu locatif prévisionnel</b> est <b>plafonné</b> : votre plan de financement ne peut pas retenir un loyer de marché</p>
+<div class="enc ex"><span class="t">C'EST EXACTEMENT VOTRE MÉTIER</span><p>Rien de ce qui précède n'est du conseil fiscal. <b>Ce sont des contraintes qui commandent le montage financier</b> : montant à financer, durée du prêt, conditions de remboursement anticipé, revenu locatif retenu dans le calcul. <b>Un intermédiaire qui ignore ces contraintes monte un dossier qui ne tient pas.</b></p></div>
+<div class="enc ci"><span class="t">DEUX RÉFLEXES DE MONTAGE</span><p><b>①</b> Le seuil de 30 % de travaux appelle souvent un <b>prêt travaux</b> ou un <b>déblocage progressif</b> : anticipez-le, et pensez aux <b>intérêts intercalaires</b> vus au module 2.</p><p><b>②</b> L'engagement de neuf ans doit vous faire <b>vérifier les conditions de remboursement anticipé</b> au contrat — sujet du module 6.</p></div>
+<h2>Dossier 3 — Le couple Aznar : la question à laquelle vous ne répondez pas</h2>
+<div class="situ"><span class="t">LA SITUATION</span><p>Le <b>couple Aznar</b> hésite entre trois pistes : un <b>studio meublé</b> près d'une faculté, un <b>appartement neuf</b> sous le nouveau dispositif, et un <b>immeuble ancien à rénover</b>.</p></div>
+<h3>Ce que vous faites : orienter vers une famille</h3>
+<table><thead><tr><th><b>Leur piste</b></th><th><b>La famille correspondante</b></th></tr></thead><tbody>
+<tr><td><b>Le studio meublé</b></td><td><b>Louer meublé</b> — le statut de loueur en meublé non professionnel, micro-BIC ou régime réel avec amortissement</td></tr>
+<tr><td><b>L'appartement neuf loué nu</b></td><td>Le <b>statut du bailleur privé</b> — amortissement, engagement de 9 ans, loyer plafonné</td></tr>
+</tbody></table>
+<div class="situ"><p><b>L'immeuble ancien à rénover</b></p></div>
+<div class="situ"><p><b>Rénover l'ancien</b> — Denormandie si la commune est éligible, déficit foncier, Malraux ou monuments historiques selon le bien</p></div>
+<p>À cela s'ajoutent deux familles qu'ils n'ont pas évoquées : le <b>logement intermédiaire</b> — le LLI, via une société soumise à l'impôt sur les sociétés — et le <b>conventionnement</b> avec Loc'Avantages.</p>
+<h3>Et puis vient la question</h3>
+<p><b>M. Aznar</b> — D'accord. Mais concrètement, <b>lequel nous fait gagner le plus d'impôt ?</b></p>
+<div class="enc al"><span class="t">C'EST ICI QUE VOUS VOUS ARRÊTEZ</span><p><b>Le conseil fiscal ne relève pas de votre statut.</b> Vous avez vu les frontières de statut à la journée 5 : chaque activité suppose le statut qui la conditionne.</p><p><b>La bonne réponse tient en deux phrases :</b> « Ce n'est pas mon métier, et je ne veux pas vous répondre à côté. En revanche, je peux vous dire ce que chaque dispositif exige, ce qu'il coûte à financer, et vous orienter vers le professionnel qui chiffrera l'économie. »</p><p><b>Ce n'est pas un aveu de faiblesse. C'est exactement ce que votre statut exige</b> — et c'est aussi ce qui vous protège.</p></div>
+<h3>Un point que vous pouvez, en revanche, leur signaler</h3>
+<p>Sans chiffrer quoi que ce soit, vous pouvez attirer leur attention sur une caractéristique du mécanisme d'amortissement qu'ils ignorent peut-être :</p>
+<div class="enc al"><span class="t">L'AVANTAGE EST EN PARTIE DIFFÉRÉ, PAS DÉFINITIVEMENT ACQUIS</span><p><b>Les amortissements déduits seront réintégrés dans le calcul de la plus-value lors de la revente.</b> Autrement dit, une partie de ce qui est économisé pendant la détention est reprise à la sortie. <i>Le mécanisme s'aligne sur celui applicable à la location meublée.</i></p><p><b>Signaler l'existence de ce mécanisme relève de l'information.</b> En chiffrer l'effet relève du conseil fiscal.</p></div>
+<h2>Ce que ces trois dossiers démontrent</h2>
+<table><thead><tr><th><b>Dossier</b></th><th><b>Ce que vous faites</b></th><th><b>Ce que vous ne faites pas</b></th></tr></thead><tbody>
+<tr><td><b>Ferreira</b></td><td>Dire que le Pinel est terminé, présenter le dispositif qui lui succède et sa <b>logique d'amortissement</b></td><td><b>Affirmer que ce sera plus avantageux pour lui</b></td></tr>
+</tbody></table>
+<div class="enc al"><p><b>Valider l'opportunité fiscale de son montage</b></p></div>
+<p><b>Bréval</b> Identifier les contraintes qui pèsent sur le <b>montage</b> : seuil de travaux, durée, plafond de loyer</p>
+<div class="situ"><p><b>Orienter vers une famille</b> et signaler la réintégration des amortissements</p></div>
+<div class="enc al"><p><b>Répondre à « lequel me fait gagner le plus ? »</b></p></div>
+<p><b>Aznar</b></p>
+<div class="enc ex"><span class="t">LA LIGNE, EN UNE PHRASE</span><p><b>Vous SITUEZ les dispositifs et vous FINANCEZ l'opération. Vous ne CHIFFREZ PAS l'avantage fiscal.</b></p><p>Et c'est précisément parce que vous savez de quoi il s'agit que vous financez correctement : <b>un engagement de neuf ans conditionne la durée du prêt</b>, <b>un seuil de 30 % de travaux conditionne le montant à financer</b>, <b>un loyer plafonné conditionne le revenu retenu</b>.</p><p><i>Savoir de quoi le client parle : oui. Lui dire combien il gagnera : non.</i></p></div>
+<p><i>Sources vérifiées au 19 août 2026 : loi n° 2026-103 du 19 février 2026 de finances pour 2026, article 47, en vigueur au 21 février 2026 ; fin du dispositif Pinel au 31 décembre 2024 ; LLI, article 279-0 bis A du code général des impôts ; réintégration des amortissements dans la plus-value, article 150 VB du même code ; arrêté du 18 juillet 2022, annexe A. Clients, biens et montants fictifs ; les règles citées ne le sont pas. Le texte instaurant le nouveau dispositif n'a pas été consulté directement sur Légifrance : la référence est citée de façon concordante par de nombreuses sources professionnelles et institutionnelles, et une vérification directe est recommandée avant diffusion large.</i></p>
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
